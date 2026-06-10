@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Student Simple E-Commerce Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header>
+    <div class="header-content">
+      <a href="#" class="logo" id="logoBtn">AURA<span>.</span></a>
+      
+      <!-- Search Input -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products...">
+      </div>
+      <!-- Nav Actions -->
+      <div class="nav-buttons">
+        <button id="adminBtn" class="btn">Admin Panel</button>
+        <button id="profileBtn" class="btn">My Profile</button>
+        <button id="cartBtn" class="btn btn-primary">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+  <!-- HERO BANNER -->
+  <section class="hero" id="heroBanner">
+    <h1>Welcome to AURA</h1>
+    <p>Discover our minimal collection of high-quality electronics, apparel, and lifestyle accessories. Built with simplicity in mind.</p>
+    <button class="btn btn-primary" id="shopNowBtn">Shop Now</button>
+  </section>
+  <!-- MAIN CATALOG -->
+  <main>
+    <div class="catalog-controls">
+      <!-- Category filter tabs -->
+      <div class="categories" id="categoryContainer">
+        <button class="btn cat-btn active" data-category="all" id="catAll">All</button>
+        <button class="btn cat-btn" data-category="Tech" id="catTech">Tech</button>
+        <button class="btn cat-btn" data-category="Apparel" id="catApparel">Apparel</button>
+        <button class="btn cat-btn" data-category="Home" id="catHome">Home</button>
+      </div>
+      <!-- Sorting -->
+      <div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort Catalog Items">
+          <option value="default">Default Sorting</option>
+          <option value="low-to-high">Price: Low to High</option>
+          <option value="high-to-low">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <!-- Product Grid -->
+    <section class="catalog-grid" id="productGrid">
+      <!-- Products loaded via JavaScript -->
+    </section>
+  </main>
+  <!-- SHOPPING CART DRAWER -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Shopping Cart</h2>
+      <button id="closeCartBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Items loaded dynamically -->
+    </div>
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="subtotalVal">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (8%):</span>
+        <span id="taxVal">$0.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total:</span>
+        <span id="totalVal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">Checkout</button>
+    </div>
+  </div>
+  <!-- PRODUCT QUICKVIEW MODAL -->
+  <div class="modal-overlay" id="quickviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="qvTitle">Product Title</h2>
+        <button id="closeQvBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="quickview-container">
+          <img src="" alt="" class="quickview-img" id="qvImg">
+          <div class="quickview-info">
+            <h3 style="color: var(--accent-color);" id="qvCategory">Category</h3>
+            <div id="qvRating" style="color: #f1c40f;">⭐⭐⭐⭐⭐</div>
+            <div class="price" id="qvPrice" style="font-size: 1.5rem;">$0.00</div>
+            <p id="qvDesc">Product description goes here.</p>
+            <button class="btn btn-primary" id="qvAddToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Reviews Section -->
+        <div class="reviews-box">
+          <h3>Customer Reviews</h3>
+          <div class="reviews-list" id="qvReviewsList">
+            <!-- Reviews loaded here -->
+          </div>
+          <!-- Add Review Form -->
+          <form id="addReviewForm" style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            <h4>Write a Review</h4>
+            <div class="form-group" style="flex-direction: row; align-items: center; gap: 1rem;">
+              <label for="reviewRating">Rating (1-5):</label>
+              <select id="reviewRating" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reviewComment">Comment:</label>
+              <textarea id="reviewComment" rows="2" placeholder="Write comment here..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h2>Checkout Details</h2>
+        <button id="closeCheckoutBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="form-group">
+            <label for="checkName">Full Name</label>
+            <input type="text" id="checkName" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="checkAddress">Street Address</label>
+            <input type="text" id="checkAddress" required placeholder="123 Main St">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkCity">City</label>
+              <input type="text" id="checkCity" required placeholder="New York">
+            </div>
+            <div class="form-group">
+              <label for="checkZip">Zip Code</label>
+              <input type="text" id="checkZip" required placeholder="10001">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="checkCard">Card Number (16 digits)</label>
+            <input type="text" id="checkCard" required placeholder="1234567812345678" pattern="\d{16}">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelCheckoutBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Pay Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- ORDER PROCESSING MODAL -->
+  <div class="modal-overlay" id="processingModal">
+    <div class="modal-content" style="max-width: 300px; text-align: center;">
+      <div class="modal-body" style="padding: 2rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem; animation: spin 1s linear infinite;">🔄</div>
+        <h3>Processing Payment...</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Please do not close this window.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h2 style="color: var(--success-color);">Order Confirmed!</h2>
+        <button id="closeReceiptBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Thank you for shopping at AURA. Here is your receipt:</p>
+        <div class="receipt">
+          <div style="display: flex; justify-content: space-between; font-weight: bold; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+            <span id="receiptId">#ORD-12345</span>
+            <span id="receiptDate">Date</span>
+          </div>
+          <div id="receiptItems" style="margin-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.5rem;">
+            <!-- Receipt items loaded here -->
+          </div>
+          <div class="summary-row">
+            <span>Total Paid:</span>
+            <span id="receiptTotal" style="font-weight: bold;">$0.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="receiptOkBtn" style="width: 100%;">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Customer Profile</h2>
+        <button id="closeProfileBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+      </div>
+      <div class="modal-body account-container">
+        <!-- User Details -->
+        <div style="text-align: center; border-right: 1px solid var(--border-color); padding-right: 1rem;">
+          <div style="font-size: 3.5rem;">👤</div>
+          <h3 id="profileName">User Name</h3>
+          <p id="profileEmail" style="color: var(--text-muted); font-size: 0.85rem;">user@example.com</p>
+          <div style="margin-top: 1rem; background-color: var(--accent-color); padding: 0.25rem; border-radius: var(--border-radius); font-size: 0.75rem; font-weight: bold;">MEMBER</div>
+        </div>
+        <!-- Order History -->
+        <div>
+          <h3>My Orders</h3>
+          <div id="profileHistory" style="max-height: 250px; overflow-y: auto; margin-top: 0.75rem;">
+            <!-- History loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ADMIN PORTAL MODAL -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2>Admin Portal</h2>
+        <button id="closeAdminBtn" style="background: none; font-size: 1.5rem;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Tab Navigation -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" id="adminTabManageBtn">Manage Products</button>
+          <button class="admin-tab" id="adminTabOrdersBtn">View Placed Orders</button>
+          <button class="admin-tab" id="adminTabAddBtn">Add New Product</button>
+        </div>
+        <!-- View 1: Manage Products -->
+        <div class="admin-content-panel active" id="adminPanelManage">
+          <div class="admin-item-list" id="adminProductsList">
+            <!-- Product rows listed here -->
+          </div>
+        </div>
+        <!-- View 2: Orders Log -->
+        <div class="admin-content-panel" id="adminPanelOrders">
+          <div class="admin-item-list" id="adminOrdersList">
+            <!-- Session orders listed here -->
+          </div>
+        </div>
+        <!-- View 3: Add/Edit Form -->
+        <div class="admin-content-panel" id="adminPanelAdd">
+          <form id="productCrudForm" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <input type="hidden" id="crudProductId" value="">
+            <h3 id="crudFormTitle">Create Product Record</h3>
+            <div class="form-group">
+              <label for="crudTitle">Title</label>
+              <input type="text" id="crudTitle" required placeholder="Product Title">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="crudPrice">Price ($)</label>
+                <input type="number" step="0.01" id="crudPrice" required placeholder="29.99">
+              </div>
+              <div class="form-group">
+                <label for="crudCategory">Category</label>
+                <select id="crudCategory" required>
+                  <option value="Tech">Tech</option>
+                  <option value="Apparel">Apparel</option>
+                  <option value="Home">Home</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="crudImg">Image URL</label>
+              <input type="url" id="crudImg" required placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="form-group">
+              <label for="crudBadge">Badge (Optional)</label>
+              <select id="crudBadge">
+                <option value="">None</option>
+                <option value="Trending">Trending</option>
+                <option value="New">New</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="crudDesc">Description</label>
+              <textarea id="crudDesc" rows="3" required placeholder="Product description details..."></textarea>
+            </div>
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+              <button type="button" class="btn" id="cancelCrudBtn">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
