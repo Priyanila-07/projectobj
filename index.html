@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
   <!-- STICKY NAVBAR -->
   <header>
     <div class="header-content">
@@ -16,6 +17,7 @@
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Search products...">
       </div>
+
       <!-- Nav Actions -->
       <div class="nav-buttons">
         <button id="adminBtn" class="btn">Admin Panel</button>
@@ -24,12 +26,14 @@
       </div>
     </div>
   </header>
+
   <!-- HERO BANNER -->
   <section class="hero" id="heroBanner">
     <h1>Welcome to AURA</h1>
     <p>Discover our minimal collection of high-quality electronics, apparel, and lifestyle accessories. Built with simplicity in mind.</p>
     <button class="btn btn-primary" id="shopNowBtn">Shop Now</button>
   </section>
+
   <!-- MAIN CATALOG -->
   <main>
     <div class="catalog-controls">
@@ -40,6 +44,7 @@
         <button class="btn cat-btn" data-category="Apparel" id="catApparel">Apparel</button>
         <button class="btn cat-btn" data-category="Home" id="catHome">Home</button>
       </div>
+
       <!-- Sorting -->
       <div>
         <select id="sortSelect" class="sort-select" aria-label="Sort Catalog Items">
@@ -50,11 +55,13 @@
         </select>
       </div>
     </div>
+
     <!-- Product Grid -->
     <section class="catalog-grid" id="productGrid">
       <!-- Products loaded via JavaScript -->
     </section>
   </main>
+
   <!-- SHOPPING CART DRAWER -->
   <div class="drawer-overlay" id="cartOverlay"></div>
   <div class="drawer" id="cartDrawer">
@@ -81,6 +88,7 @@
       <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">Checkout</button>
     </div>
   </div>
+
   <!-- PRODUCT QUICKVIEW MODAL -->
   <div class="modal-overlay" id="quickviewModal">
     <div class="modal-content">
@@ -99,12 +107,14 @@
             <button class="btn btn-primary" id="qvAddToCartBtn">Add to Cart</button>
           </div>
         </div>
+
         <!-- Reviews Section -->
         <div class="reviews-box">
           <h3>Customer Reviews</h3>
           <div class="reviews-list" id="qvReviewsList">
             <!-- Reviews loaded here -->
           </div>
+
           <!-- Add Review Form -->
           <form id="addReviewForm" style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
             <h4>Write a Review</h4>
@@ -128,6 +138,7 @@
       </div>
     </div>
   </div>
+
   <!-- CHECKOUT MODAL -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-content" style="max-width: 450px;">
@@ -167,6 +178,7 @@
       </form>
     </div>
   </div>
+
   <!-- ORDER PROCESSING MODAL -->
   <div class="modal-overlay" id="processingModal">
     <div class="modal-content" style="max-width: 300px; text-align: center;">
@@ -177,6 +189,7 @@
       </div>
     </div>
   </div>
+
   <!-- ORDER CONFIRMATION MODAL -->
   <div class="modal-overlay" id="receiptModal">
     <div class="modal-content" style="max-width: 450px;">
@@ -205,6 +218,7 @@
       </div>
     </div>
   </div>
+
   <!-- PROFILE MODAL -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-content">
@@ -230,6 +244,7 @@
       </div>
     </div>
   </div>
+
   <!-- ADMIN PORTAL MODAL -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-content" style="max-width: 700px;">
@@ -244,18 +259,21 @@
           <button class="admin-tab" id="adminTabOrdersBtn">View Placed Orders</button>
           <button class="admin-tab" id="adminTabAddBtn">Add New Product</button>
         </div>
+
         <!-- View 1: Manage Products -->
         <div class="admin-content-panel active" id="adminPanelManage">
           <div class="admin-item-list" id="adminProductsList">
             <!-- Product rows listed here -->
           </div>
         </div>
+
         <!-- View 2: Orders Log -->
         <div class="admin-content-panel" id="adminPanelOrders">
           <div class="admin-item-list" id="adminOrdersList">
             <!-- Session orders listed here -->
           </div>
         </div>
+
         <!-- View 3: Add/Edit Form -->
         <div class="admin-content-panel" id="adminPanelAdd">
           <form id="productCrudForm" style="display: flex; flex-direction: column; gap: 0.75rem;">
@@ -304,6 +322,7 @@
       </div>
     </div>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>
